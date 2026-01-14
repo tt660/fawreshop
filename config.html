@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <title>إعدادات Fawre Shop</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a
+          class="navbar-brand text-success logo h1 align-self-center"
+          href="index.html"
+        >
+          Fawre
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#fawre_main_nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="align-self-center collapse navbar-collapse flex-fill d-lg-flex justify-content-lg-between"
+          id="fawre_main_nav"
+        >
+          <div class="flex-fill">
+            <ul
+              class="nav navbar-nav d-flex justify-content-between mx-lg-auto"
+            >
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">من نحن</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="recovery.html">طلب استرجاع</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="shop.html">المتجر</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">الرئيسية</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Settings Form -->
+    <section class="container py-5">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="h1 text-center">إعدادات المتجر</h1>
+          <form id="settingsForm" class="mt-4">
+            <div class="mb-3">
+              <label for="storeName" class="form-label">اسم المتجر</label>
+              <input type="text" class="form-control" id="storeName" required />
+            </div>
+            <div class="mb-3">
+              <label for="whatsapp" class="form-label">رقم الواتس اب</label>
+              <input type="tel" class="form-control" id="whatsapp" required />
+            </div>
+            <div class="mb-3">
+              <label for="phone" class="form-label">رقم الهاتف</label>
+              <input type="tel" class="form-control" id="phone" required />
+            </div>
+            <div class="mb-3">
+              <label for="address" class="form-label">العنوان</label>
+              <input type="text" class="form-control" id="address" required />
+            </div>
+            <button type="submit" class="btn btn-success">حفظ الإعدادات</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Banner Images Management -->
+      <div class="row mt-5">
+        <div class="col-12">
+          <h2>إدارة صور البنر</h2>
+          <div id="bannerImages" class="mb-3">
+            <!-- Images will be loaded here -->
+          </div>
+          <input
+            type="file"
+            id="newBannerImage"
+            class="form-control mb-3"
+            accept="image/*"
+            multiple
+          />
+          <button id="addImageBtn" class="btn btn-primary">إضافة صورة</button>
+        </div>
+      </div>
+    </section>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script>
+      // Load settings on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        loadSettings();
+        loadBannerImages();
+      });
+
+      function loadSettings() {
+        const storeName = localStorage.getItem("storeName") || "Fawre";
+        const whatsapp = localStorage.getItem("whatsapp") || "201020003082";
+        const phone = localStorage.getItem("phone") || "010-2000-3082";
+        const address =
+          localStorage.getItem("address") || "القاهرة - مصر الجديدة";
+
+        document.getElementById("storeName").value = storeName;
+        document.getElementById("whatsapp").value = whatsapp;
+        document.getElementById("phone").value = phone;
+        document.getElementById("address").value = address;
+      }
+
+      function loadBannerImages() {
+        const images = JSON.parse(localStorage.getItem("bannerImages")) || [
+          "./assets/img/banner_img_01.png",
+          "./assets/img/banner_img_02.png",
+          "./assets/img/banner_img_03.png",
+        ];
+        const container = document.getElementById("bannerImages");
+        container.innerHTML = "";
+        images.forEach((src, index) => {
+          const div = document.createElement("div");
+          div.className = "d-inline-block me-3 mb-3";
+          div.innerHTML = `
+                    <img src="${src}" alt="Banner ${
+            index + 1
+          }" style="width: 100px; height: 100px; object-fit: cover;">
+                    <button class="btn btn-danger btn-sm d-block mt-1" onclick="deleteImage(${index})">حذف</button>
+                `;
+          container.appendChild(div);
+        });
+      }
+
+      document
+        .getElementById("settingsForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const storeName = document.getElementById("storeName").value;
+          const whatsapp = document.getElementById("whatsapp").value;
+          const phone = document.getElementById("phone").value;
+          const address = document.getElementById("address").value;
+
+          localStorage.setItem("storeName", storeName);
+          localStorage.setItem("whatsapp", whatsapp);
+          localStorage.setItem("phone", phone);
+          localStorage.setItem("address", address);
+
+          alert("تم حفظ الإعدادات بنجاح!");
+        });
+
+      document
+        .getElementById("addImageBtn")
+        .addEventListener("click", function () {
+          const fileInput = document.getElementById("newBannerImage");
+          const files = fileInput.files;
+          if (files.length === 0) {
+            alert("يرجى اختيار صورة أولاً.");
+            return;
+          }
+
+          const images = JSON.parse(localStorage.getItem("bannerImages")) || [
+            "./assets/img/banner_img_01.png",
+            "./assets/img/banner_img_02.png",
+            "./assets/img/banner_img_03.png",
+          ];
+
+          Array.from(files).forEach((file) => {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              images.push(e.target.result);
+              localStorage.setItem("bannerImages", JSON.stringify(images));
+              loadBannerImages();
+            };
+            reader.readAsDataURL(file);
+          });
+
+          fileInput.value = "";
+        });
+
+      function deleteImage(index) {
+        const images = JSON.parse(localStorage.getItem("bannerImages")) || [
+          "./assets/img/banner_img_01.png",
+          "./assets/img/banner_img_02.png",
+          "./assets/img/banner_img_03.png",
+        ];
+        images.splice(index, 1);
+        localStorage.setItem("bannerImages", JSON.stringify(images));
+        loadBannerImages();
+      }
+    </script>
+  </body>
+</html>

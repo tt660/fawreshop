@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <title>تقارير المبيعات - Fawre Shop</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="تقارير المبيعات - Fawre Shop" />
+
+    <!-- css file -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/dash.css" />
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="assets/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+
+    <!-- Chart.js for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="shortcut icon" type="image/x-icon" href="assets/img/Fawre-icon.png" />
+</head>
+
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a class="navbar-brand text-success logo h1 align-self-center" href="index.html">
+                Fawre
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#fawre_main_nav" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="align-self-center collapse navbar-collapse flex-fill d-lg-flex justify-content-lg-between"
+                id="fawre_main_nav">
+                <div class="flex-fill">
+                    <ul class="nav navbar-nav d-flex justify-content-between mx-lg-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">من نحن</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="recovery.html">طلب استرجاع</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="shop.html">المتجر</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">الرئيسية</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="dashboardDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-tachometer-alt"></i>
+                                لوحة التحكم
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="dashboardDropdown">
+                                <li><a class="dropdown-item" href="dash.html">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    الطلبات
+                                </a></li>
+                                <li><a class="dropdown-item" href="products.html">
+                                    <i class="fas fa-box"></i>
+                                    المنتجات
+                                </a></li>
+                                <li><a class="dropdown-item" href="users.html">
+                                    <i class="fas fa-users"></i>
+                                    المستخدمين
+                                </a></li>
+                                <li><a class="dropdown-item" href="reports.html">
+                                    <i class="fas fa-chart-bar"></i>
+                                    التقارير
+                                </a></li>
+                                <li><a class="dropdown-item" href="#settings">
+                                    <i class="fas fa-cog"></i>
+                                    الإعدادات
+                                </a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- End Header -->
+
+    <!-- Reports Content -->
+    <div class="container-fluid py-4">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-12 px-4" id="mainContent">
+                <!-- Statistics Cards -->
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card bg-primary text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title mb-1">إجمالي المبيعات</h6>
+                                        <h3 class="mb-0" id="totalSales">$12,500</h3>
+                                    </div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-dollar-sign fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card bg-success text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title mb-1">عدد الطلبات</h6>
+                                        <h3 class="mb-0" id="totalOrders">245</h3>
+                                    </div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-shopping-cart fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card bg-warning text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title mb-1">متوسط قيمة الطلب</h6>
+                                        <h3 class="mb-0" id="avgOrderValue">$51.02</h3>
+                                    </div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-chart-line fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card stat-card bg-danger text-white">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <h6 class="card-title mb-1">المنتجات المباعة</h6>
+                                        <h3 class="mb-0" id="totalProductsSold">1,234</h3>
+                                    </div>
+                                    <div class="stat-icon">
+                                        <i class="fas fa-box fa-2x"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="card mb-4" dir="rtl">
+                    <div class="card-header">
+                        <h5 class="mb-0">فلاتر التقارير</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label for="startDate" class="form-label">تاريخ البداية</label>
+                                <input type="date" class="form-control" id="startDate">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="endDate" class="form-label">تاريخ النهاية</label>
+                                <input type="date" class="form-control" id="endDate">
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label for="productFilter" class="form-label">المنتج</label>
+                                <select class="form-select" id="productFilter">
+                                    <option value="all">جميع المنتجات</option>
+                                    <option value="nexgo">nexgo نكسجو</option>
+                                    <option value="pax">نسكجو</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3 mb-3 d-flex align-items-end">
+                                <button class="btn btn-primary w-100" onclick="generateReport()">إنشاء التقرير</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-4">
+                        <div class="card" dir="rtl">
+                            <div class="card-header">
+                                <h5 class="mb-0">المبيعات الشهرية</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="salesChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card" dir="rtl">
+                            <div class="card-header">
+                                <h5 class="mb-0">أفضل المنتجات مبيعاً</h5>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="productsChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sales Report Table -->
+                <div class="card" dir="rtl">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chart-bar"></i>
+                            تقرير المبيعات التفصيلي
+                        </h5>
+                        <button class="btn btn-success btn-sm" onclick="exportReport()">
+                            <i class="fas fa-download"></i>
+                            تصدير التقرير
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <!-- Desktop Table View -->
+                        <div class="d-none d-md-block">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover" id="salesReportTable">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>تاريخ الطلب</th>
+                                            <th>رقم الطلب</th>
+                                            <th>المنتج</th>
+                                            <th>الكمية</th>
+                                            <th>السعر الإجمالي</th>
+                                            <th>حالة الطلب</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="salesReportTableBody">
+                                        <!-- Sales data will be loaded here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Mobile List View -->
+                        <div class="d-md-none" id="salesReportList">
+                            <!-- Sales data will be loaded here as cards -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark" id="fawre_footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-success border-bottom pb-3 border-light logo">
+                        Fawre
+                    </h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt fa-fw"></i>
+                            القاهرة - مصر الجديدة
+                        </li>
+                        <li>
+                            <i class="fa fa-phone fa-fw"></i>
+                            <a class="text-decoration-none" href="tel:010-020-0340">010-2000-3082</a>
+                        </li>
+                        <li>
+                            <i class="fa fa-envelope fa-fw"></i>
+                            <a class="text-decoration-none" href="mailto:info@fawre.com">info@fawre.com</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-light border-bottom pb-3 border-light">
+                        المنتجات
+                    </h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li><a class="text-decoration-none" href="#">ماكينات دفع</a></li>
+                        <li><a class="text-decoration-none" href="#">بطاريات</a></li>
+                        <li><a class="text-decoration-none" href="#">شواحن</a></li>
+                        <li><a class="text-decoration-none" href="#">ورق حراري</a></li>
+                        <li><a class="text-decoration-none" href="#">موبايلات</a></li>
+                        <li><a class="text-decoration-none" href="#">اكسسوارات</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-md-4 pt-5">
+                    <h2 class="h2 text-light border-bottom pb-3 border-light">
+                        الأقسام
+                    </h2>
+                    <ul class="list-unstyled text-light footer-link-list">
+                        <li><a class="text-decoration-none" href="#">الرئيسية</a></li>
+                        <li><a class="text-decoration-none" href="#">من نحن</a></li>
+                        <li><a class="text-decoration-none" href="#">المتجر</a></li>
+                        <li><a class="text-decoration-none" href="#">طلب استرجاع</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row text-light mb-4">
+                <div class="col-12 mb-3">
+                    <div class="w-100 my-3 border-top border-light"></div>
+                </div>
+                <div class="col-auto me-auto">
+                    <ul class="list-inline text-left footer-icons">
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="http://facebook.com/" rel="noopener">
+                                <i class="fab fa-facebook-f fa-lg fa-fw"></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://www.instagram.com/" rel="noopener">
+                                <i class="fab fa-instagram fa-lg fa-fw"></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://twitter.com/" rel="noopener">
+                                <i class="fab fa-twitter fa-lg fa-fw"></i>
+                            </a>
+                        </li>
+                        <li class="list-inline-item border border-light rounded-circle text-center">
+                            <a class="text-light text-decoration-none" target="_blank" href="https://www.linkedin.com/" rel="noopener">
+                                <i class="fab fa-linkedin fa-lg fa-fw"></i>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- js file -->
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script src="assets/js/dash.js"></script>
+
+    <script>
+        let salesData = [
+            { date: '2026-01-13', orderId: 'ORD001', product: 'nexgo نكسجو', quantity: 2, total: 50.00, status: 'مكتمل' },
+            { date: '2026-01-13', orderId: 'ORD002', product: 'نسكجو', quantity: 1, total: 25.00, status: 'مكتمل' },
+            { date: '2026-01-13', orderId: 'ORD003', product: 'nexgo نكسجو', quantity: 3, total: 75.00, status: 'قيد المعالجة' },
+            { date: '2026-01-13', orderId: 'ORD004', product: 'نسكجو', quantity: 1, total: 25.00, status: 'مكتمل' },
+            { date: '2026-01-13', orderId: 'ORD005', product: 'nexgo نكسجو', quantity: 1, total: 25.00, status: 'ملغي' }
+        ];
+
+        function loadSalesReport() {
+            const tableBody = document.getElementById('salesReportTableBody');
+            const listDiv = document.getElementById('salesReportList');
+            tableBody.innerHTML = '';
+            listDiv.innerHTML = '';
+
+            salesData.forEach(sale => {
+                // Desktop table row
+                const row = `
+                    <tr>
+                        <td>${sale.date}</td>
+                        <td>${sale.orderId}</td>
+                        <td>${sale.product}</td>
+                        <td>${sale.quantity}</td>
+                        <td>$${sale.total.toFixed(2)}</td>
+                        <td>${sale.status}</td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+
+                // Mobile card
+                const card = `
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h6 class="card-title">${sale.orderId}</h6>
+                            <p class="card-text"><strong>التاريخ:</strong> ${sale.date}</p>
+                            <p class="card-text"><strong>المنتج:</strong> ${sale.product}</p>
+                            <p class="card-text"><strong>الكمية:</strong> ${sale.quantity}</p>
+                            <p class="card-text"><strong>الإجمالي:</strong> $${sale.total.toFixed(2)}</p>
+                            <p class="card-text"><strong>الحالة:</strong> ${sale.status}</p>
+                        </div>
+                    </div>
+                `;
+                listDiv.innerHTML += card;
+            });
+        }
+
+        function generateReport() {
+            // In a real app, this would filter data based on selected dates and product
+            loadSalesReport();
+            updateCharts();
+        }
+
+        function updateCharts() {
+            // Sales Chart
+            const salesCtx = document.getElementById('salesChart').getContext('2d');
+            new Chart(salesCtx, {
+                type: 'line',
+                data: {
+                    labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'],
+                    datasets: [{
+                        label: 'المبيعات الشهرية',
+                        data: [1200, 1900, 3000, 5000, 2000, 3000],
+                        borderColor: 'rgb(75, 192, 192)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'المبيعات الشهرية'
+                        }
+                    }
+                }
+            });
+
+            // Products Chart
+            const productsCtx = document.getElementById('productsChart').getContext('2d');
+            new Chart(productsCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['nexgo نكسجو', 'نسكجو', 'منتج آخر'],
+                    datasets: [{
+                        label: 'عدد المبيعات',
+                        data: [50, 30, 20],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.2)',
+                            'rgba(54, 162, 235, 0.2)',
+                            'rgba(255, 205, 86, 0.2)'
+                        ],
+                        borderColor: [
+                            'rgb(255, 99, 132)',
+                            'rgb(54, 162, 235)',
+                            'rgb(255, 205, 86)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'أفضل المنتجات مبيعاً'
+                        }
+                    }
+                }
+            });
+        }
+
+        function exportReport() {
+            // In a real app, this would export the data to CSV or PDF
+            alert('تم تصدير التقرير بنجاح!');
+        }
+
+        // Load data on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSalesReport();
+            updateCharts();
+        });
+    </script>
+</body>
+</html></content>
+<parameter name="filePath">d:\fawre\reports.html

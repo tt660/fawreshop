@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar">
+  <head>
+    <title>إدارة الأقسام والفئات - Fawre Shop</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a
+          class="navbar-brand text-success logo h1 align-self-center"
+          href="index.html"
+        >
+          Fawre
+        </a>
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#fawre_main_nav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="align-self-center collapse navbar-collapse flex-fill d-lg-flex justify-content-lg-between"
+          id="fawre_main_nav"
+        >
+          <div class="flex-fill">
+            <ul
+              class="nav navbar-nav d-flex justify-content-between mx-lg-auto"
+            >
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">من نحن</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="recovery.html">طلب استرجاع</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="shop.html">المتجر</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">الرئيسية</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="config.html">الإعدادات</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Categories Management -->
+    <section class="container py-5">
+      <div class="row">
+        <div class="col-12">
+          <h1 class="h1 text-center">إدارة الأقسام والفئات</h1>
+          <button id="addSectionBtn" class="btn btn-success mb-4">
+            إضافة قسم جديد
+          </button>
+          <div id="sectionsContainer">
+            <!-- Sections will be loaded here -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal for adding/editing section -->
+    <div class="modal fade" id="sectionModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="sectionModalLabel">إضافة قسم</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="sectionForm">
+              <div class="mb-3">
+                <label for="sectionName" class="form-label">اسم القسم</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="sectionName"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary">حفظ</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal for adding/editing category -->
+    <div class="modal fade" id="categoryModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="categoryModalLabel">إضافة فئة</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <form id="categoryForm">
+              <div class="mb-3">
+                <label for="categoryName" class="form-label">اسم الفئة</label>
+                <input
+                  type="text"
+                  class="form-control"
+                  id="categoryName"
+                  required
+                />
+              </div>
+              <button type="submit" class="btn btn-primary">حفظ</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script>
+      let currentSectionIndex = null;
+      let currentCategoryIndex = null;
+      let currentSectionForCategory = null;
+
+      // Load sections on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        loadSections();
+      });
+
+      function loadSections() {
+        const sections = JSON.parse(localStorage.getItem("sections")) || [
+          {
+            name: "ماكينات",
+            categories: ["نكسجو", "فري فون"],
+          },
+          {
+            name: "اكسسوارات",
+            categories: ["بطاريات", "شواحن"],
+          },
+          {
+            name: "موبايلات",
+            categories: ["نوكيا"],
+          },
+        ];
+        const container = document.getElementById("sectionsContainer");
+        container.innerHTML = "";
+        sections.forEach((section, sectionIndex) => {
+          const sectionDiv = document.createElement("div");
+          sectionDiv.className = "card mb-3";
+          sectionDiv.innerHTML = `
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">${section.name}</h5>
+                        <div>
+                            <button class="btn btn-sm btn-warning me-2" onclick="editSection(${sectionIndex})">تعديل</button>
+                            <button class="btn btn-sm btn-danger me-2" onclick="deleteSection(${sectionIndex})">حذف</button>
+                            <button class="btn btn-sm btn-primary" onclick="addCategory(${sectionIndex})">إضافة فئة</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group" id="categories-${sectionIndex}">
+                            ${section.categories
+                              .map(
+                                (cat, catIndex) => `
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    ${cat}
+                                    <div>
+                                        <button class="btn btn-sm btn-warning me-2" onclick="editCategory(${sectionIndex}, ${catIndex})">تعديل</button>
+                                        <button class="btn btn-sm btn-danger" onclick="deleteCategory(${sectionIndex}, ${catIndex})">حذف</button>
+                                    </div>
+                                </li>
+                            `
+                              )
+                              .join("")}
+                        </ul>
+                    </div>
+                `;
+          container.appendChild(sectionDiv);
+        });
+        localStorage.setItem("sections", JSON.stringify(sections));
+      }
+
+      document
+        .getElementById("addSectionBtn")
+        .addEventListener("click", function () {
+          currentSectionIndex = null;
+          document.getElementById("sectionName").value = "";
+          document.getElementById("sectionModalLabel").textContent =
+            "إضافة قسم";
+          new bootstrap.Modal(document.getElementById("sectionModal")).show();
+        });
+
+      document
+        .getElementById("sectionForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("sectionName").value;
+          const sections = JSON.parse(localStorage.getItem("sections")) || [];
+          if (currentSectionIndex !== null) {
+            sections[currentSectionIndex].name = name;
+          } else {
+            sections.push({ name, categories: [] });
+          }
+          localStorage.setItem("sections", JSON.stringify(sections));
+          loadSections();
+          bootstrap.Modal.getInstance(
+            document.getElementById("sectionModal")
+          ).hide();
+        });
+
+      function editSection(index) {
+        const sections = JSON.parse(localStorage.getItem("sections")) || [];
+        document.getElementById("sectionName").value = sections[index].name;
+        currentSectionIndex = index;
+        document.getElementById("sectionModalLabel").textContent = "تعديل قسم";
+        new bootstrap.Modal(document.getElementById("sectionModal")).show();
+      }
+
+      function deleteSection(index) {
+        if (confirm("هل أنت متأكد من حذف هذا القسم؟")) {
+          const sections = JSON.parse(localStorage.getItem("sections")) || [];
+          sections.splice(index, 1);
+          localStorage.setItem("sections", JSON.stringify(sections));
+          loadSections();
+        }
+      }
+
+      function addCategory(sectionIndex) {
+        currentSectionForCategory = sectionIndex;
+        currentCategoryIndex = null;
+        document.getElementById("categoryName").value = "";
+        document.getElementById("categoryModalLabel").textContent = "إضافة فئة";
+        new bootstrap.Modal(document.getElementById("categoryModal")).show();
+      }
+
+      document
+        .getElementById("categoryForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const name = document.getElementById("categoryName").value;
+          const sections = JSON.parse(localStorage.getItem("sections")) || [];
+          if (currentCategoryIndex !== null) {
+            sections[currentSectionForCategory].categories[
+              currentCategoryIndex
+            ] = name;
+          } else {
+            sections[currentSectionForCategory].categories.push(name);
+          }
+          localStorage.setItem("sections", JSON.stringify(sections));
+          loadSections();
+          bootstrap.Modal.getInstance(
+            document.getElementById("categoryModal")
+          ).hide();
+        });
+
+      function editCategory(sectionIndex, catIndex) {
+        const sections = JSON.parse(localStorage.getItem("sections")) || [];
+        document.getElementById("categoryName").value =
+          sections[sectionIndex].categories[catIndex];
+        currentSectionForCategory = sectionIndex;
+        currentCategoryIndex = catIndex;
+        document.getElementById("categoryModalLabel").textContent = "تعديل فئة";
+        new bootstrap.Modal(document.getElementById("categoryModal")).show();
+      }
+
+      function deleteCategory(sectionIndex, catIndex) {
+        if (confirm("هل أنت متأكد من حذف هذه الفئة؟")) {
+          const sections = JSON.parse(localStorage.getItem("sections")) || [];
+          sections[sectionIndex].categories.splice(catIndex, 1);
+          localStorage.setItem("sections", JSON.stringify(sections));
+          loadSections();
+        }
+      }
+    </script>
+  </body>
+</html>

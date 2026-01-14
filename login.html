@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" >
+  <head>
+    <title>تسجيل الدخول - Fawre Shop</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="تسجيل الدخول - Fawre Shop" />
+
+    <!-- css file -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <!-- font awesome -->
+    <link rel="stylesheet" href="assets/css/all.min.css" />
+    <link rel="stylesheet" href="assets/css/fontawesome.min.css" />
+
+    <link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="assets/img/Fawre-icon.png"
+    />
+  </head>
+
+  <body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a
+          class="navbar-brand text-success logo h1 align-self-center"
+          href="index.html"
+        >
+          Fawre
+        </a>
+
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#fawre_main_nav"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="align-self-center collapse navbar-collapse flex-fill d-lg-flex justify-content-lg-between"
+          id="fawre_main_nav"
+        >
+          <div class="flex-fill">
+            <ul
+              class="nav navbar-nav d-flex justify-content-between mx-lg-auto"
+            >
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">من نحن</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="recovery.html">طلب استرجاع</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="shop.html">المتجر</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">الرئيسية</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- End Header -->
+
+    <!-- Login Section -->
+    <div class="container py-5" dir="rtl">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+          <div class="card shadow">
+            <div class="card-body p-4">
+              <h2 class="card-title text-center mb-4 text-success">
+                <i class="fas fa-sign-in-alt"></i>
+                تسجيل الدخول
+              </h2>
+
+              <form id="loginForm">
+                <div class="mb-3">
+                  <label for="username" class="form-label">
+                    <i class="fas fa-user"></i>
+                    اسم المستخدم
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="username"
+                    name="username"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label for="password" class="form-label">
+                    <i class="fas fa-lock"></i>
+                    كلمة المرور
+                  </label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    name="password"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3 form-check">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="rememberMe"
+                  />
+                  <label class="form-check-label" for="rememberMe">
+                    <i class="fas fa-save"></i>
+                    تذكرني
+                  </label>
+                </div>
+
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-success btn-lg">
+                    <i class="fas fa-sign-in-alt"></i>
+                    دخول
+                  </button>
+                </div>
+              </form>
+
+              <div class="text-center mt-3">
+                <a href="#" class="text-decoration-none">نسيت كلمة المرور؟</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark" id="fawre_footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 pt-5">
+            <h2 class="h2 text-success border-bottom pb-3 border-light logo">
+              Fawre
+            </h2>
+            <ul class="list-unstyled text-light footer-link-list">
+              <li>
+                <i class="fas fa-map-marker-alt fa-fw"></i>
+                القاهرة - مصر الجديدة
+              </li>
+              <li>
+                <i class="fa fa-phone fa-fw"></i>
+                <a class="text-decoration-none" href="tel:010-020-0340"
+                  >010-2000-3082</a
+                >
+              </li>
+              <li>
+                <i class="fa fa-envelope fa-fw"></i>
+                <a class="text-decoration-none" href="mailto:info@fawre.com"
+                  >info@fawre.com</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-md-4 pt-5">
+            <h2 class="h2 text-light border-bottom pb-3 border-light">
+              المنتجات
+            </h2>
+            <ul class="list-unstyled text-light footer-link-list">
+              <li><a class="text-decoration-none" href="#">ماكينات دفع</a></li>
+              <li><a class="text-decoration-none" href="#">بطاريات</a></li>
+              <li><a class="text-decoration-none" href="#">شواحن</a></li>
+              <li><a class="text-decoration-none" href="#">ورق حراري</a></li>
+              <li><a class="text-decoration-none" href="#">موبايلات</a></li>
+              <li><a class="text-decoration-none" href="#">اكسسوارات</a></li>
+            </ul>
+          </div>
+
+          <div class="col-md-4 pt-5">
+            <h2 class="h2 text-light border-bottom pb-3 border-light">
+              الأقسام
+            </h2>
+            <ul class="list-unstyled text-light footer-link-list">
+              <li><a class="text-decoration-none" href="#">الرئيسية</a></li>
+              <li><a class="text-decoration-none" href="#">من نحن</a></li>
+              <li><a class="text-decoration-none" href="#">المتجر</a></li>
+              <li><a class="text-decoration-none" href="#">طلب استرجاع</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row text-light mb-4">
+          <div class="col-12 mb-3">
+            <div class="w-100 my-3 border-top border-light"></div>
+          </div>
+          <div class="col-auto me-auto">
+            <ul class="list-inline text-left footer-icons">
+              <li
+                class="list-inline-item border border-light rounded-circle text-center"
+              >
+                <a
+                  class="text-light text-decoration-none"
+                  target="_blank"
+                  href="http://facebook.com/"
+                >
+                  <i class="fab fa-facebook-f fa-lg fa-fw"></i>
+                </a>
+              </li>
+              <li
+                class="list-inline-item border border-light rounded-circle text-center"
+              >
+                <a
+                  class="text-light text-decoration-none"
+                  target="_blank"
+                  href="https://www.instagram.com/"
+                >
+                  <i class="fab fa-instagram fa-lg fa-fw"></i>
+                </a>
+              </li>
+              <li
+                class="list-inline-item border border-light rounded-circle text-center"
+              >
+                <a
+                  class="text-light text-decoration-none"
+                  target="_blank"
+                  href="https://twitter.com/"
+                >
+                  <i class="fab fa-twitter fa-lg fa-fw"></i>
+                </a>
+              </li>
+              <li
+                class="list-inline-item border border-light rounded-circle text-center"
+              >
+                <a
+                  class="text-light text-decoration-none"
+                  target="_blank"
+                  href="https://www.linkedin.com/"
+                >
+                  <i class="fab fa-linkedin fa-lg fa-fw"></i>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+
+    <script>
+      // Load saved login data on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        loadSavedCredentials();
+      });
+
+      // Function to load saved credentials
+      function loadSavedCredentials() {
+        const savedUsername = localStorage.getItem("fawre_username");
+        const savedPassword = localStorage.getItem("fawre_password");
+        const rememberMe = localStorage.getItem("fawre_remember") === "true";
+
+        if (savedUsername && rememberMe) {
+          document.getElementById("username").value = savedUsername;
+        }
+
+        if (savedPassword && rememberMe) {
+          document.getElementById("password").value = savedPassword;
+        }
+
+        if (rememberMe) {
+          document.getElementById("rememberMe").checked = true;
+        }
+      }
+
+      // Function to save credentials
+      function saveCredentials(username, password, remember) {
+        if (remember) {
+          localStorage.setItem("fawre_username", username);
+          localStorage.setItem("fawre_password", password);
+          localStorage.setItem("fawre_remember", "true");
+        } else {
+          localStorage.removeItem("fawre_username");
+          localStorage.removeItem("fawre_password");
+          localStorage.setItem("fawre_remember", "false");
+        }
+      }
+
+      // Simple login form handler
+      document
+        .getElementById("loginForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          const username = document.getElementById("username").value;
+          const password = document.getElementById("password").value;
+          const rememberMe = document.getElementById("rememberMe").checked;
+
+          // Simple validation (in real app, this would be server-side)
+          if (username && password) {
+            // Save credentials if remember me is checked
+            saveCredentials(username, password, rememberMe);
+
+            // For demo purposes, redirect to dashboard
+            // In real app, validate credentials with server
+            alert("تم تسجيل الدخول بنجاح!");
+            window.location.href = "dash.html";
+          } else {
+            alert("يرجى إدخال اسم المستخدم وكلمة المرور");
+          }
+        });
+    </script>
+  </body>
+</html>

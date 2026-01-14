@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Fawre Shop</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="ماكينة فوري للبيع - افضل ماكينة فوري للبيع - اسعار ماكينات فوري"
+    />
+    <meta
+      name="keywords"
+      content="فوري , ماكينة فوري , ورق حراري,مكنة فوري,تجار فوري,نكس جوه , فوري زراير"
+    />
+    <meta property="og:title" content="fawre shop" />
+    <meta property="og:description" content="تسوق بثقة وجودة عالية" />
+    <link
+      rel="shortcut icon"
+      type="image/x-icon"
+      href="assets/img/Fawre-icon.png"
+    />
+
+    <!-- css file -->
+
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+
+    <!-- end css file -->
+
+
+
+    <!-- font awesome (CDN to ensure icons load correctly) -->
+    <!-- local Font Awesome fallback -->
+<link rel="stylesheet" href="assets/css/all.min.css">
+      <link rel="stylesheet" href="assets/css/fontawesome.min.css">
+    <!-- end font awesome -->
+
+
+
+</head>
+
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light shadow">
+      <div class="container d-flex justify-content-between align-items-center">
+        <a
+          class="navbar-brand text-success logo h1 align-self-center"
+          href="index.html"
+        >
+          Fawre
+        </a>
+
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#fawre_main_nav"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div
+          class="align-self-center collapse navbar-collapse flex-fill d-lg-flex justify-content-lg-between"
+          id="fawre_main_nav"
+        >
+          <div class="flex-fill">
+            <ul
+              class="nav navbar-nav d-flex justify-content-between mx-lg-auto"
+            >
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">من نحن</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="recovery.html"> طلب استرجاع</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="shop.html">المتجر</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="index.html">الرئيسية</a>
+              </li>
+            </ul>
+          </div>
+          <div class="navbar align-self-center d-flex">
+            <div
+              class="d-lg-none flex-sm-fill mt-3 mb-4 col-7 col-sm-auto pr-3"
+            >
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="inputMobileSearch"
+                  placeholder="Search ..."
+                />
+                <div class="input-group-text">
+                  <i class="fa fa-fw fa-search"></i>
+                </div>
+              </div>
+            </div>
+            <a
+              class="nav-icon d-none d-lg-inline"
+              href="#"
+              data-bs-toggle="modal"
+              data-bs-target="#fawre_search"
+            >
+              <i class="fa fa-fw fa-search text-dark mr-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <!-- End Header -->
+
+    <!-- Modal -->
+    <div class="modal fade bg-white" id="templatemo_search" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="w-100 pt-1 mb-5 text-right">
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form action="" method="get" class="modal-content modal-body border-0 p-0">
+                <div class="input-group mb-2">
+                    <input type="text" class="form-control" id="inputModalSearch" name="q" placeholder="Search ...">
+                    <button type="submit" class="input-group-text bg-success text-light">
+                        <i class="fa fa-fw fa-search text-white"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+
+    <!-- Start recovery -->
+    <div class="container py-5" dir="rtl">
+        <div class="row py-5">
+            <div class="col-md-8 m-auto">
+                <div class="card shadow purchase-form-card">
+                    <div class="card-header bg-success text-white text-center">
+                        <h3>طلب شراء</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <p>أنت على وشك شراء</p>
+                            <h4 class="text-success">ماكينة فوري نكسجو</h4>
+                            <h5 class="text-danger">السعر: 5000 جنيه مصري</h5>
+                        </div>
+                        
+                        <form method="post" role="form" id="purchaseForm" onsubmit="return submitOrder()">
+                            <div class="row">
+                                <div class="form-group col-md-6 mb-3">
+                                    <label for="first_name" class="form-label fw-bold">الاسم الثلاثي <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control" id="first_name" name="first_name" required>
+                                </div>
+                                <div class="form-group col-md-6 mb-3">
+                                    <label for="phone" class="form-label fw-bold">رقم الموبايل <span class="text-danger">*</span></label>
+                                    <input type="tel" class="form-control" id="phone" name="phone" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="form-group col-md-6 mb-3">
+                                    <label for="email" class="form-label fw-bold">البريد الإلكتروني</label>
+                                    <input type="email" class="form-control" id="email" name="email">
+                                </div>
+                                <div class="form-group col-md-6 mb-3">
+                                    <label for="quantity" class="form-label fw-bold">الكمية المطلوبة <span class="text-danger">*</span></label>
+                                    <input type="number" class="form-control" id="quantity" name="quantity" placeholder="الكمية" min="1" value="1" oninput="calculateTotal()" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="address" class="form-label fw-bold">العنوان بالتفصيل <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="address" name="address" rows="3" required></textarea>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="payment_method" class="form-label fw-bold">طريقة الدفع <span class="text-danger">*</span></label>
+                                <select class="form-control" id="payment_method" name="payment_method" required>
+                                    <option value="">اختر طريقة الدفع</option>
+                                    <option value="cash">نقدي عند الاستلام</option>
+                                    <option value="bank">تحويل بنكي</option>
+                                    <option value="card">فودافون كاش </option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group mb-3">
+                                <label for="notes" class="form-label fw-bold">ملاحظات إضافية</label>
+                                <textarea class="form-control" id="notes" name="notes" rows="2" placeholder="أي ملاحظات أو تعليمات خاصة..."></textarea>
+                            </div>
+                            
+                            <div class="row align-items-center">
+                                <div class="col-md-6">
+                                    <div class="alert alert-info">
+                                        <strong>إجمالي السعر: <span id="totalPrice" class="text-successs fw-bold">5000</span> جنيه مصري</strong>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    <button type="submit" class="btn btn-success btn-lg px-4">
+                                        <i class="fas fa-shopping-cart"></i> إرسال الطلب
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="orderCode" class="mt-3 text-center text-successss fw-bold" style="display: none;"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End recovery -->
+
+
+    <!-- Start Footer -->
+    <footer class="bg-dark" id="fawre_footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 pt-5">
+            <h2 class="h2 text-success border-bottom pb-3 border-light logo">
+              Fawre
+            </h2>
+            <ul class="list-unstyled text-light footer-link-list">
+              <li>
+                <i class="fas fa-map-marker-alt fa-fw"></i>
+                القاهرة - مصر الجديدة
+              </li>
+              <li>
+                <i class="fa fa-phone fa-fw"></i>
+                <a class="text-decoration-none" href="tel:010-020-0340"
+                  >010-2000-3082</a
+                >
+              </li>
+              <li>
+                <i class="fa fa-envelope fa-fw"></i>
+                <a class="text-decoration-none" href="mailto:info@fawre.com"
+                  >info@fawre.com</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-md-4 pt-5">
+            <h2 class="h2 text-light border-bottom pb-3 border-light">
+              المنتجات
+            </h2>
+            <ul class="list-unstyled text-light footer-link-list">
+              <li><a class="text-decoration-none" href="#">ماكينات دفع</a></li>
+              <li><a class="text-decoration-none" href="#">بطاريات</a></li>
+              <li><a class="text-decoration-none" href="#">شواحن</a></li>
+              <li>
+                <a class="text-decoration-none" href="#">ورق حراري</a>
+              </li>
+              <li>
+                <a class="text-decoration-none" href="#">موبايلات</a>
+              </li>
+              <li>
+                <a class="text-decoration-none" href="#">اكسسوارات</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-md-4 pt-5">
+            <h2 class="h2 text-light border-bottom pb-3 border-light">
+             الاقسام
+            </h2>
+            <ul class="list-unstyled text-light footer-link-list">
+              <li><a class="text-decoration-none" href="#">الرئيسية</a></li>
+              <li><a class="text-decoration-none" href="#">من نحن</a></li>
+              <li>
+                <a class="text-decoration-none" href="#">المتجر</a>
+              </li>
+              <li><a class="text-decoration-none" href="#">طلب استرجاع</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="row text-light mb-4">
+          <div class="col-12 mb-3">
+            <div class="w-100 my-3 border-top border-light"></div>
+          </div>
+          <div class="col-auto me-auto">
+            <ul class="list-inline text-left footer-icons">
+              <li
+                class="list-inline-item border border-light rounded-circle text-center"
+              >
+                <a
+                  class="text-light text-decoration-none"
+                  target="_blank"
+                  href="http://facebook.com/"
+                  ><i class="fab fa-facebook-f fa-lg fa-fw"></i
+                ></a>
+              </li>
+              <li
+                class="list-inline-item border border-light rounded-circle text-center"
+              >
+                <a
+                  class="text-light text-decoration-none"
+                  target="_blank"
+                  href="https://www.instagram.com/"
+                  ><i class="fab fa-instagram fa-lg fa-fw"></i
+                ></a>
+              </li>
+              <li
+                class="list-inline-item border border-light rounded-circle text-center"
+              >
+                <a
+                  class="text-light text-decoration-none"
+                  target="_blank"
+                  href="https://twitter.com/"
+                  ><i class="fab fa-twitter fa-lg fa-fw"></i
+                ></a>
+              </li>
+              <li
+                class="list-inline-item border border-light rounded-circle text-center"
+              >
+                <a
+                  class="text-light text-decoration-none"
+                  target="_blank"
+                  href="https://www.linkedin.com/"
+                  ><i class="fab fa-linkedin fa-lg fa-fw"></i
+                ></a>
+              </li>
+            </ul>
+          </div>
+
+
+
+    </footer>
+    <!-- End Footer -->
+
+    <!-- Start Script -->
+    <script src="assets/js/jquery-1.11.0.min.js"></script>
+    <script src="assets/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/custom.js"></script>
+
+    <!-- End Script -->
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+        <a href="https://wa.me/201020003082" target="_blank" rel="noopener">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+</body>
+
+</html>
